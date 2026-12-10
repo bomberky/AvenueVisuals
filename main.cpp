@@ -1,7 +1,7 @@
 #include <jni.h>
 #include <android/log.h>
 #include <GLES2/gl2.h>
-#include "imgui/imgui.h"
+#include "imgui.h" // Убрал папку imgui/ отсюда
 
 // Режимы: 0 = Сток (без полос), 1 = 4:3, 2 = 5:4
 int current_mode = 0; 
@@ -40,7 +40,6 @@ void DrawBars() {
     float screen_h = io.DisplaySize.y;
 
     // Высчитываем базовую ширину полосы для 4:3
-    // game_w = ширина игры в формате 4:3
     float game_w = screen_h * (4.0f / 3.0f);
     float base_bar = (screen_w - game_w) / 2.0f;
     
@@ -52,7 +51,6 @@ void DrawBars() {
     }
 
     // Рисуем левую и правую полосы (чистый черный цвет, 255 альфа)
-    // Функция GetBackgroundDrawList() рисует поверх игры в тот же кадр
     ImU32 bar_color = IM_COL32(0, 0, 0, 255);
 
     ImGui::GetBackgroundDrawList()->AddRectFilled(ImVec2(0, 0), ImVec2(bar_width, screen_h), bar_color);
