@@ -1,7 +1,10 @@
 #include <jni.h>
 #include <android/log.h>
 #include <GLES2/gl2.h>
-#include "imgui.h" // Убрал папку imgui/ отсюда
+#include "imgui.h"
+
+// Исправление для линковщика ImGui (undefined symbol: combo_arrow)
+ImVec2 combo_arrow(10, 10);
 
 // Режимы: 0 = Сток (без полос), 1 = 4:3, 2 = 5:4
 int current_mode = 0; 
