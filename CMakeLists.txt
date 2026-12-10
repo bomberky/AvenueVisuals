@@ -12,5 +12,5 @@ add_library(modmenu SHARED
     imgui_impl_android.cpp
 )
 
-# Линкуем с системными библиотеками Android и EGL
-target_link_libraries(modmenu log android GLESv2 EGL)
+# Линкуем с системными библиотеками Android и GLESv3
+target_link_libraries(modmenu log android GLESv3 EGL)
